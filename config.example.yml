@@ -1,0 +1,93 @@
+# Configuration for rpi-news single-page PDF generator
+# Copy this file to config.yml and edit.
+
+paper:
+  # Supported sizes: letter, a4 (add more via custom width/height in points if needed)
+  size: letter
+  margin_top: 36     # 0.5 inch
+  margin_bottom: 36
+  margin_left: 36
+  margin_right: 36
+  columns: 3
+  gutter: 12         # space between columns in points
+  # Legacy key font_name still supported; prefer body_font_name
+  font_name: Helvetica
+  body_font_name: Times-Roman   # classic serif for body text
+  font_size: 10
+  heading_font_size: 14
+  subheading_font_size: 11
+  line_spacing: 1.15
+  story_spacing: 6    # extra vertical space after each story (points)
+  max_images: 1       # how many images to embed on page (color)
+  image_max_height: 110  # max displayed image height in points
+
+print:
+  # Set to true to automatically send to printer after PDF creation
+  auto_print: false
+  printer_name: "Canon G5000 series"
+  # Windows example print command uses powershell Start-Process with -Verb Print
+  # On Linux (CUPS) you might use: lp -d "Canon_G5000" output.pdf
+
+news:
+  # Maximum number of total stories that will fit on one page
+  max_items: 30
+  # Truncate title length (characters)
+  title_max_len: 140
+  # Truncate summary length (characters)
+  summary_max_len: 400
+  # Prefer entries published within last N hours if available
+  freshness_hours: 36
+  # If true, ignore max_items and keep adding stories until the page is full
+  fill_page: true
+
+sources:
+  # Each source can define either rss, json_url, or script (future) retrieval.
+  - name: Reuters World
+    category: world
+    rss: https://feeds.reuters.com/Reuters/worldNews
+    max_items: 6
+  - name: AP Top
+    category: top
+    rss: https://rss.apnews.com/apf-topnews
+    max_items: 6
+  - name: Ars Technica
+    category: tech
+    rss: https://feeds.arstechnica.com/arstechnica/index
+    max_items: 5
+  - name: NASA Breaking News
+    category: science
+    rss: https://www.nasa.gov/rss/dyn/breaking_news.rss
+    max_items: 5
+  - name: ESPN NFL
+    category: sports
+    rss: https://www.espn.com/espn/rss/nfl/news
+    max_items: 5
+
+layout:
+  # Simple heuristic ordering of categories across columns
+  order: [top, world, tech, science, sports]
+  # Optional per-category heading overrides
+  headings:
+    top: Top Stories
+    world: World
+    tech: Technology
+    science: Science
+    sports: Sports
+  # Page title (fallback if masthead.text missing)
+  page_title: Daily Brief
+  # Masthead configuration for newspaper style header
+  masthead:
+    text: "News Brief"
+    font_name: Times-Bold       # Can be a registered TTF name
+    font_path: null             # Provide a path to a .ttf to register dynamically (optional)
+    font_size: 46
+    letter_spacing: 1.5         # additional points between characters
+    underline: true
+    underline_gap: 4            # space below text before line
+    underline_thickness: 1.2
+    show_date: true             # render date at top-right
+    date_format: "%Y-%m-%d %H:%M"
+
+# Optional environment variable overrides:
+#   RPI_NEWS_CONFIG: path to config file
+#   RPI_NEWS_OUTPUT: output PDF path
